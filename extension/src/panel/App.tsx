@@ -13,8 +13,8 @@ import { captureAppOf } from '../lib/scan-cache.ts';
 import { EDITOR_LABELS, saveSettings } from '../lib/settings.ts';
 import { openApp } from '../lib/tabs.ts';
 import { HelperProblem } from './components/HelperProblem.tsx';
-import { Logo, RefreshIcon, SettingsIcon } from './components/icons.tsx';
-import { ServerCard } from './components/ServerCard.tsx';
+import { GridIcon, ListIcon, Logo, RefreshIcon, SettingsIcon } from './components/icons.tsx';
+import { ServerTile } from './components/ServerTile.tsx';
 import { SettingsView } from './components/SettingsView.tsx';
 import { StopDialog } from './components/StopDialog.tsx';
 import {
@@ -123,6 +123,11 @@ export function App() {
   const { status } = helper;
   const extensionVersion = chrome.runtime.getManifest().version;
   const hasList = helper.scan !== null;
+  const folderLabel =
+    settings.editor === 'finder'
+      ? 'Im Finder öffnen'
+      : `In ${EDITOR_LABELS[settings.editor]} öffnen`;
+  const nextLayout = settings.layout === 'grid' ? 'list' : 'grid';
 
   return (
     <div class="app">
@@ -133,6 +138,17 @@ export function App() {
           {hasList && <span class="count">{ports.length}</span>}
         </div>
         <div class="topbar-actions">
+          {view === 'list' && (
+            <button
+              type="button"
+              class="icon-button"
+              title={nextLayout === 'list' ? 'Als Liste anzeigen' : 'Als Kacheln anzeigen'}
+              aria-label={nextLayout === 'list' ? 'Als Liste anzeigen' : 'Als Kacheln anzeigen'}
+              onClick={() => void saveSettings({ layout: nextLayout })}
+            >
+              {nextLayout === 'list' ? <ListIcon /> : <GridIcon />}
+            </button>
+          )}
           <button
             type="button"
             class={`icon-button${helper.scanning ? ' spinning' : ''}`}
@@ -225,15 +241,18 @@ export function App() {
           )}
 
           {ports.length > 0 && (
-            <div class={`cards${status.kind === 'failed' ? ' stale' : ''}`}>
+            <div
+              class={`servers servers-${settings.layout}${status.kind === 'failed' ? ' stale' : ''}`}
+            >
               {ports.map((info) => {
                 const key = appKeyOf(info);
                 return (
-                  <ServerCard
+                  <ServerTile
                     key={`${info.port}/${info.pid}`}
                     info={info}
                     preview={key ? previews.get(key) : undefined}
                     previewsActive={previewsActive}
+                    folderLabel={folderLabel}
                     now={now}
                     onOpen={onOpen}
                     onCopy={onCopy}

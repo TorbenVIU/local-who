@@ -13,7 +13,7 @@ export function createManifest(version: string): chrome.runtime.ManifestV3 {
     version,
     description: 'Zeigt, welche lokalen Dev-Server laufen und zu welchem Repo sie gehören.',
     key: EXTENSION_PUBLIC_KEY,
-    minimum_chrome_version: '116',
+    minimum_chrome_version: '123',
     icons,
     action: { default_title: 'localWho öffnen', default_icon: icons },
     side_panel: { default_path: 'panel.html' },

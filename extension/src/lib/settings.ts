@@ -5,6 +5,8 @@ import {
   type PortRange,
 } from '@localwho/shared';
 
+export type Layout = 'grid' | 'list';
+
 export interface Settings {
   portRanges: PortRange[];
   pollIntervalSec: number;
@@ -12,6 +14,7 @@ export interface Settings {
   screenshots: boolean;
   retentionDays: number;
   editor: EditorApp;
+  layout: Layout;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -20,6 +23,7 @@ export const DEFAULT_SETTINGS: Settings = {
   screenshots: true,
   retentionDays: 30,
   editor: 'vscode',
+  layout: 'grid',
 };
 
 export const POLL_INTERVAL_LIMITS = { min: 1, max: 60 } as const;
@@ -59,6 +63,7 @@ export function sanitizeSettings(raw: unknown): Settings {
       typeof value.editor === 'string' && value.editor in EDITOR_LABELS
         ? value.editor
         : DEFAULT_SETTINGS.editor,
+    layout: value.layout === 'list' ? 'list' : DEFAULT_SETTINGS.layout,
   };
 }
 

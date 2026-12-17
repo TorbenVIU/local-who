@@ -25,7 +25,7 @@ export default defineConfig({
   build: {
     outDir: 'dist',
     emptyOutDir: true,
-    target: 'chrome116',
+    target: 'chrome123',
     modulePreload: { polyfill: false },
     rollupOptions: {
       input: {

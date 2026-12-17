@@ -76,6 +76,39 @@ export const CameraIcon = () => (
   </Svg>
 );
 
+export const MoreIcon = () => (
+  <Svg>
+    <circle cx="5" cy="12" r="1" fill="currentColor" />
+    <circle cx="12" cy="12" r="1" fill="currentColor" />
+    <circle cx="19" cy="12" r="1" fill="currentColor" />
+  </Svg>
+);
+
+export const GridIcon = () => (
+  <Svg>
+    <rect x="3" y="3" width="7" height="7" rx="1.5" />
+    <rect x="14" y="3" width="7" height="7" rx="1.5" />
+    <rect x="3" y="14" width="7" height="7" rx="1.5" />
+    <rect x="14" y="14" width="7" height="7" rx="1.5" />
+  </Svg>
+);
+
+export const ListIcon = () => (
+  <Svg>
+    <rect x="3" y="4" width="5" height="4" rx="1" />
+    <rect x="3" y="10" width="5" height="4" rx="1" />
+    <rect x="3" y="16" width="5" height="4" rx="1" />
+    <path d="M12 6h9M12 12h9M12 18h9" />
+  </Svg>
+);
+
+export const LockIcon = () => (
+  <Svg size={10}>
+    <rect x="5" y="11" width="14" height="10" rx="2" />
+    <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+  </Svg>
+);
+
 export const BackIcon = () => (
   <Svg>
     <path d="M15 18l-6-6 6-6" />
