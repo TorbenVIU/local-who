@@ -1,0 +1,15 @@
+{
+  "name": "@localwho/helper",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@localwho/shared": "*"
+  },
+  "scripts": {
+    "build": "node build.ts",
+    "install-host": "node build.ts && node dist/install.mjs install",
+    "uninstall-host": "node build.ts && node dist/install.mjs uninstall",
+    "scan": "node build.ts && node dist/localwho-host.mjs --scan"
+  }
+}
