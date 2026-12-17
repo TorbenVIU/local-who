@@ -31,6 +31,7 @@ export type PreviewRecord = PreviewMeta & Omit<PreviewImages, 'appKey'>;
 export const MAX_PREVIEWS = 50;
 
 const DB_NAME = 'localwho';
+const DB_VERSION = 2;
 const META = 'previewMeta';
 const IMAGES = 'previewImages';
 const TOUCH_THROTTLE_MS = 60 * 60_000;
@@ -39,10 +40,17 @@ let dbPromise: Promise<IDBDatabase> | null = null;
 
 function openDb(): Promise<IDBDatabase> {
   dbPromise ??= new Promise((resolve, reject) => {
-    const request = indexedDB.open(DB_NAME, 1);
-    request.onupgradeneeded = () => {
-      request.result.createObjectStore(META, { keyPath: 'appKey' });
-      request.result.createObjectStore(IMAGES, { keyPath: 'appKey' });
+    const request = indexedDB.open(DB_NAME, DB_VERSION);
+    request.onupgradeneeded = (event) => {
+      if (event.oldVersion < 1) {
+        request.result.createObjectStore(META, { keyPath: 'appKey' });
+        request.result.createObjectStore(IMAGES, { keyPath: 'appKey' });
+        return;
+      }
+      // Version 2 added the service to the app key; version 1 entries can never match again.
+      const upgrade = request.transaction;
+      upgrade?.objectStore(META).clear();
+      upgrade?.objectStore(IMAGES).clear();
     };
     request.onsuccess = () => resolve(request.result);
     request.onerror = () => {

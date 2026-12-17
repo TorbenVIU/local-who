@@ -83,7 +83,7 @@ Standardmässig überwachte Ports: `3000-3099, 4173-4180, 4321, 5173-5199, 6006-
 - **Framework:** aus der Kommandozeile, sonst aus den Dependencies. Ein konkretes Tool in der Kommandozeile (webpack, craco …) geht vor.
 - **HTTPS-Erkennung:** ein TLS-Handshake, der sofort wieder geschlossen wird. Ein HTTP-Request wird nicht gesendet.
 - **Stoppen:** Vom lauschenden Prozess geht es aufwärts, solange der Elternprozess ein Paketmanager oder eine Runtime im selben Repo ist. Ein `sh -c` von npm wird übersprungen, interaktive Shells, Terminals und Editoren nie. Der Helper beendet nur PIDs aus dem letzten Scan und prüft vor dem Signal die Startzeit. Ablauf: SIGTERM, nach 5 s SIGKILL.
-- **Vorschaubilder:** 2 s nach dem Laden bzw. beim Wechsel auf den Tab, höchstens alle 5 Minuten pro App. Auf 480 px verkleinert, WebP, ca. 20–50 KB. Zugeordnet nach Repo + Package statt Port, das Bild bleibt also beim Portwechsel erhalten. Ein Bild pro App, maximal 50, gelöscht nach 30 Tagen ohne Sichtung. Bilder verlassen den Rechner nie. SPFx bekommt keine Vorschau, weil der Workbench auf SharePoint läuft.
+- **Vorschaubilder:** 2 s nach dem Laden bzw. beim Wechsel auf den Tab, höchstens alle 5 Minuten pro App. Auf 480 px verkleinert, WebP, ca. 20–50 KB. Zugeordnet nach Repo + Package + Dienst (Framework bzw. Tool) statt Port, das Bild bleibt also beim Portwechsel erhalten, und Storybook und App aus demselben Package bekommen je ihr eigenes. Ein Bild pro App, maximal 50, gelöscht nach 30 Tagen ohne Sichtung. Bilder verlassen den Rechner nie. SPFx bekommt keine Vorschau, weil der Workbench auf SharePoint läuft.
 
 ## Berechtigungen
 

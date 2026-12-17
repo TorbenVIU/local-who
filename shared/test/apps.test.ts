@@ -36,26 +36,43 @@ function portInfo(overrides: Partial<PortInfo>): PortInfo {
 }
 
 describe('appKeyOf', () => {
-  it('combines repo root and package name', () => {
+  const mono = { root: '/p/mono', name: 'mono', branch: 'main', remote: null };
+
+  it('combines repo root, package name and service', () => {
     const key = appKeyOf({
-      repo: { root: '/p/mono', name: 'mono', branch: 'main', remote: null },
+      repo: mono,
       packageName: '@acme/web',
       packageDir: '/p/mono/apps/web',
+      framework: 'next',
+      tool: null,
     });
-    assert.equal(key, '/p/mono::@acme/web');
+    assert.equal(key, '/p/mono::@acme/web::next');
   });
 
   it('falls back to the package directory when the package has no name', () => {
     const key = appKeyOf({
-      repo: { root: '/p/mono', name: 'mono', branch: null, remote: null },
+      repo: mono,
       packageName: null,
       packageDir: '/p/mono/apps/web',
+      framework: 'vite',
+      tool: null,
     });
-    assert.equal(key, '/p/mono::apps/web');
+    assert.equal(key, '/p/mono::apps/web::vite');
+  });
+
+  it('separates dev servers of one package, e.g. Storybook next to the app', () => {
+    const base = { repo: mono, packageName: '@acme/core', packageDir: '/p/mono' } as const;
+    const storybook = appKeyOf({ ...base, framework: 'storybook', tool: null });
+    const app = appKeyOf({ ...base, framework: 'unknown', tool: 'jetpack' });
+    assert.notEqual(storybook, app);
+    assert.equal(app, '/p/mono::@acme/core::jetpack');
   });
 
   it('is null without repo', () => {
-    assert.equal(appKeyOf({ repo: null, packageName: 'x', packageDir: '/x' }), null);
+    assert.equal(
+      appKeyOf({ repo: null, packageName: 'x', packageDir: '/x', framework: 'vite', tool: null }),
+      null,
+    );
   });
 });
 

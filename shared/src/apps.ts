@@ -11,10 +11,12 @@ export const FRAMEWORK_LABELS: Record<Framework, string> = {
   unknown: 'Unbekannt',
 };
 
-type AppIdentity = Pick<PortInfo, 'repo' | 'packageName' | 'packageDir'>;
+type AppIdentity = Pick<PortInfo, 'repo' | 'packageName' | 'packageDir' | 'framework' | 'tool'>;
 
 /**
  * Stable key for screenshots: the same app keeps its preview when it moves to another port.
+ * The service (framework or tool) is part of it because one package often runs several dev
+ * servers, e.g. Storybook next to the app itself.
  * Without repo information there is no reliable identity, hence null.
  */
 export function appKeyOf(info: AppIdentity): string | null {
@@ -24,7 +26,8 @@ export function appKeyOf(info: AppIdentity): string | null {
   if (!suffix && info.packageDir?.startsWith(root)) {
     suffix = info.packageDir.slice(root.length).replace(/^\//, '');
   }
-  return `${root}::${suffix}`;
+  const service = info.framework === 'unknown' ? (info.tool ?? '') : info.framework;
+  return `${root}::${suffix}::${service}`;
 }
 
 function unscoped(name: string): string {

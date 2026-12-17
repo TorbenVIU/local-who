@@ -73,8 +73,6 @@ const DEFAULT_SERVERS: MockServer[] = [
     port: 6006,
     pid: 41012,
     repo: 'kundenportal',
-    packageName: '@kunde/ui',
-    packageDir: 'packages/ui',
     framework: 'storybook',
     branch: 'feature/login-redesign',
     commandLine: 'node /Users/dev/Projects/kundenportal/node_modules/.bin/storybook dev -p 6006',
