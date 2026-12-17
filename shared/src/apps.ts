@@ -38,19 +38,9 @@ export function distinctPackageName(info: Pick<PortInfo, 'repo' | 'packageName'>
   return info.packageName;
 }
 
-/** Orders by repo (repos sorted by their lowest port), then by port, so apps of a repo sit together. */
+/** Orders by port (two listeners on one port by pid), so tiles read left to right. */
 export function sortPorts(ports: readonly PortInfo[]): PortInfo[] {
-  const groupKey = (info: PortInfo): string => info.repo?.root ?? `pid:${info.pid}`;
-  const minPort = new Map<string, number>();
-  for (const info of ports) {
-    const key = groupKey(info);
-    minPort.set(key, Math.min(minPort.get(key) ?? Infinity, info.port));
-  }
-  return [...ports].sort((a, b) => {
-    const groupDiff = (minPort.get(groupKey(a)) ?? 0) - (minPort.get(groupKey(b)) ?? 0);
-    if (groupDiff !== 0) return groupDiff;
-    return a.port - b.port || a.pid - b.pid;
-  });
+  return [...ports].sort((a, b) => a.port - b.port || a.pid - b.pid);
 }
 
 export function formatRunningSince(startedAt: number, now: number): string {

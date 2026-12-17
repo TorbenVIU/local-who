@@ -56,7 +56,7 @@ Das entfernt das Native-Messaging-Manifest aus `~/Library/Application Support/Go
 
 ## Funktionen
 
-- **Kachel pro Dev-Server:** Vorschau, Name (Repo-Ordner, bei Monorepos mit Package) und Port. Apps desselben Repos stehen nebeneinander. Oben rechts lässt sich auf eine Liste mit Mini-Vorschau umschalten, die noch mehr Server auf eine Seite bringt.
+- **Kachel pro Dev-Server:** Vorschau, Name (Repo-Ordner, bei Monorepos mit Package) und Port, aufsteigend nach Port sortiert. Oben rechts lässt sich auf eine Liste mit Mini-Vorschau umschalten, die noch mehr Server auf eine Seite bringt.
 - **Öffnen:** Button oder Klick auf die Vorschau. Fokussiert einen bestehenden Tab mit diesem Port oder öffnet einen neuen.
 - **Menü** (`⋯` oder Rechtsklick auf die Kachel): Branch, Framework, Adresse, «läuft seit», Prozess, Ordner, Remote, zuletzt gesehener Tab-Titel, dazu die Aktionen.
 - **URL kopieren** und **Ordner öffnen** (Editor in den Einstellungen wählbar, Fallback Finder).

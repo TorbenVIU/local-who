@@ -72,7 +72,7 @@ describe('distinctPackageName', () => {
 });
 
 describe('sortPorts', () => {
-  it('keeps apps of one repo together, repos ordered by their lowest port', () => {
+  it('orders by port, then by pid', () => {
     const repoA = { root: '/a', name: 'a', branch: null, remote: null };
     const repoB = { root: '/b', name: 'b', branch: null, remote: null };
     const sorted = sortPorts([
@@ -80,10 +80,17 @@ describe('sortPorts', () => {
       portInfo({ port: 3001, repo: repoB, pid: 2 }),
       portInfo({ port: 3000, repo: repoA, pid: 3 }),
       portInfo({ port: 5173, repo: null, pid: 4 }),
+      portInfo({ port: 3001, repo: repoA, pid: 1 }),
     ]);
     assert.deepEqual(
-      sorted.map((p) => p.port),
-      [3000, 6006, 3001, 5173],
+      sorted.map((p) => [p.port, p.pid]),
+      [
+        [3000, 3],
+        [3001, 1],
+        [3001, 2],
+        [5173, 4],
+        [6006, 1],
+      ],
     );
   });
 });
