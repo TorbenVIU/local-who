@@ -11,9 +11,12 @@ export default defineConfig(
   {
     languageOptions: {
       parserOptions: {
-        projectService: {
-          allowDefaultProject: ['*.js', 'scripts/*.mjs'],
-        },
+        project: [
+          './shared/tsconfig.json',
+          './helper/tsconfig.json',
+          './extension/tsconfig.json',
+          './extension/tsconfig.node.json',
+        ],
         tsconfigRootDir: import.meta.dirname,
       },
     },

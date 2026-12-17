@@ -1,7 +1,7 @@
 {
   "extends": "../tsconfig.base.json",
   "compilerOptions": {
-    "types": ["node"]
+    "types": ["node", "chrome"]
   },
   "include": ["vite.config.ts", "manifest.config.ts"]
 }
