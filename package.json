@@ -28,6 +28,7 @@
   "scripts": {
     "build": "npm run build -w helper && npm run build -w extension",
     "dev": "npm run dev -w extension",
+    "mock": "npm run mock -w extension",
     "install-host": "npm run install-host -w helper",
     "uninstall-host": "npm run uninstall-host -w helper",
     "type": "tsc -p shared && tsc -p helper && tsc -p extension && tsc -p extension/tsconfig.node.json",

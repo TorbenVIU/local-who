@@ -9,6 +9,7 @@
   },
   "scripts": {
     "build": "vite build",
-    "dev": "vite build --watch --mode development"
+    "dev": "vite build --watch --mode development",
+    "mock": "vite --port 4400 --open /mock/"
   }
 }
