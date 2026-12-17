@@ -56,8 +56,9 @@ Das entfernt das Native-Messaging-Manifest aus `~/Library/Application Support/Go
 
 ## Funktionen
 
-- **Karte pro Dev-Server:** Repo (Ordnername), Branch, Package-Name (bei Monorepos), Framework, Port, HTTPS, «läuft seit», zuletzt gesehener Tab-Titel. Apps desselben Repos stehen nebeneinander.
-- **Öffnen:** fokussiert einen bestehenden Tab mit diesem Port oder öffnet einen neuen.
+- **Kachel pro Dev-Server:** Vorschau, Name (Repo-Ordner, bei Monorepos mit Package) und Port. Apps desselben Repos stehen nebeneinander. Oben rechts lässt sich auf eine Liste mit Mini-Vorschau umschalten, die noch mehr Server auf eine Seite bringt.
+- **Öffnen:** Button oder Klick auf die Vorschau. Fokussiert einen bestehenden Tab mit diesem Port oder öffnet einen neuen.
+- **Menü** (`⋯` oder Rechtsklick auf die Kachel): Branch, Framework, Adresse, «läuft seit», Prozess, Ordner, Remote, zuletzt gesehener Tab-Titel, dazu die Aktionen.
 - **URL kopieren** und **Ordner öffnen** (Editor in den Einstellungen wählbar, Fallback Finder).
 - **Stoppen:** zeigt vorher alle Prozesse, die beendet werden, z.B. `npm run dev` → `sh -c …` → `node`. Das Terminal bleibt offen.
 - **Vorschaubilder:** Screenshot des sichtbaren Tabs, wenn du die App selbst geöffnet hast.
@@ -99,12 +100,32 @@ Standardmässig überwachte Ports: `3000-3099, 4173-4180, 4321, 5173-5199, 6006-
 ## Entwicklung
 
 ```bash
-npm run dev            # Extension im Watch-Modus bauen (danach in Chrome neu laden)
+npm run mock           # Panel mit Testdaten im normalen Browser-Tab, mit Hot Reload
+npm run dev            # Extension im Watch-Modus bauen
 npm test               # Unit- und Integrationstests (node:test)
 npm run type           # TypeScript
 npm run lint           # ESLint
 npm run format:check   # Prettier
 ```
+
+### Panel mit Testdaten (Mock-Modus)
+
+`npm run mock` startet Vite auf <http://localhost:4400/mock/>. Das Panel läuft dort in einem gewöhnlichen Tab, ohne Extension und ohne Helper. Ein Ersatz für die `chrome`-APIs liefert Testdaten (13 Server mit erfundenen Vorschaubildern), Stoppen und Vorschau-Aktualisieren funktionieren simuliert. Änderungen an Komponenten und CSS erscheinen sofort.
+
+In der Leiste oben:
+
+- **Szenario:** wenige oder viele Server, leere Liste, langsamer Helper, Helper fehlt, falsche Extension-ID, Absturz, veraltete Version, Scan-Fehler.
+- **Theme** hell oder dunkel, unabhängig vom System.
+- **Vorschau-Berechtigung** und **Vorschaubilder** an oder aus.
+- **Breite** des Panels: Presets oder am Rand ziehen.
+
+Was in Chrome passieren würde (Tab öffnen, Ordner öffnen, Prozesse stoppen), steht rechts im Aktionen-Log. Die Panel-Einstellungen bleiben im `localStorage` des Mock-Tabs, «Einstellungen zurücksetzen» löscht sie.
+
+### In Chrome entwickeln
+
+`npm run dev` baut bei jeder Änderung neu nach `extension/dist`. Für Änderungen am Panel genügt es, das Side Panel zu schliessen und wieder zu öffnen. Service Worker und Manifest brauchen «Neu laden» in `chrome://extensions`.
+
+### Helper ohne Chrome
 
 Der Helper lässt sich ohne Chrome nutzen:
 
