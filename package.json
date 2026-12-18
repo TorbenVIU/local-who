@@ -1,0 +1,40 @@
+{
+  "name": "localwho",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "shared",
+    "helper",
+    "extension"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@preact/preset-vite": "^2.10.6",
+    "@types/chrome": "^0.3.10",
+    "@types/node": "^26.6.12",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.3",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.76.0",
+    "vite": "^8.4.4"
+  },
+  "scripts": {
+    "build": "npm run build -w helper && npm run build -w extension",
+    "dev": "npm run dev -w extension",
+    "mock": "npm run mock -w extension",
+    "install-host": "npm run install-host -w helper",
+    "uninstall-host": "npm run uninstall-host -w helper",
+    "type": "tsc -p shared && tsc -p helper && tsc -p extension && tsc -p extension/tsconfig.node.json",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "node --test --test-timeout=60000 \"shared/test/**/*.test.ts\" \"helper/test/**/*.test.ts\""
+  }
+}

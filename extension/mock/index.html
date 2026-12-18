@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>localWho · Mock</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: light-dark(#e9ecf1, #0c0d10);
+        --bar: light-dark(#ffffff, #1a1c21);
+        --border: light-dark(#d3d8df, #30343c);
+        --muted: light-dark(#5d6875, #9aa4b1);
+        font:
+          13px/1.4 system-ui,
+          -apple-system,
+          sans-serif;
+      }
+      body {
+        display: flex;
+        flex-direction: column;
+        height: 100vh;
+        margin: 0;
+        background: var(--bg);
+      }
+      .toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px 16px;
+        padding: 8px 12px;
+        border-bottom: 1px solid var(--border);
+        background: var(--bar);
+      }
+      .toolbar label,
+      .widths {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .toolbar button,
+      .toolbar select {
+        font: inherit;
+      }
+      #width-label {
+        min-width: 52px;
+        color: var(--muted);
+        font-variant-numeric: tabular-nums;
+      }
+      main {
+        display: flex;
+        flex: 1;
+        gap: 16px;
+        min-height: 0;
+        padding: 16px;
+      }
+      .frame {
+        flex: none;
+        min-width: 280px;
+        max-width: calc(100vw - 32px);
+        overflow: hidden;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--bar);
+        resize: horizontal;
+      }
+      .frame iframe {
+        display: block;
+        width: 100%;
+        height: 100%;
+        border: 0;
+      }
+      .log {
+        flex: 1;
+        min-width: 200px;
+        overflow: auto;
+        color: var(--muted);
+        font:
+          12px/1.6 ui-monospace,
+          'SF Mono',
+          Menlo,
+          monospace;
+      }
+      .log h2 {
+        margin: 0 0 6px;
+        font:
+          600 12px system-ui,
+          sans-serif;
+      }
+      .log ol {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="toolbar">
+      <strong>localWho · Mock</strong>
+      <label
+        >Szenario
+        <select id="scenario"></select
+      ></label>
+      <label>
+        Theme
+        <select id="theme">
+          <option value="system">System</option>
+          <option value="light">Hell</option>
+          <option value="dark">Dunkel</option>
+        </select>
+      </label>
+      <label><input type="checkbox" id="permission" /> Vorschau-Berechtigung</label>
+      <label><input type="checkbox" id="previews" /> Vorschaubilder</label>
+      <span class="widths" id="widths">Breite <span id="width-label"></span></span>
+      <button type="button" id="reload">Neu laden</button>
+      <button type="button" id="reset" title="Gespeicherte Einstellungen des Panels löschen">
+        Einstellungen zurücksetzen
+      </button>
+    </header>
+    <main>
+      <div class="frame" id="frame">
+        <iframe id="panel" title="localWho Side Panel"></iframe>
+      </div>
+      <section class="log">
+        <h2>Aktionen (statt Chrome-API)</h2>
+        <ol id="log"></ol>
+      </section>
+    </main>
+    <script type="module" src="/src/mock/shell.ts"></script>
+  </body>
+</html>
